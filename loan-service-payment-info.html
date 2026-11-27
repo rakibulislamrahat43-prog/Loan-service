@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Service</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--teal:#159b83;--bg:#f3f7fb;--ink:#172b3a;--muted:#647789;--line:#e2eaf1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102b46,#1769aa);color:white;padding:18px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brandline{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:25px;font-weight:900;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}.brand{font-size:23px;font-weight:800}.tag{font-size:12px;color:#d9eafa;margin-top:4px}
+button,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:#ffffff1c;color:white;border:1px solid #ffffff45}.nav button.active{background:white;color:var(--navy)}.lang{background:white!important;color:var(--navy)!important}
+main{max-width:1050px;margin:26px auto;padding:0 16px}.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;box-shadow:0 8px 30px #193b5510}
+h1{font-size:29px;margin:0 0 10px;color:var(--navy)}p{color:var(--muted);line-height:1.55}.highlight{background:#eaf6f4;border-radius:14px;padding:18px;color:#126c60;display:flex;flex-direction:column;justify-content:center}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;margin-top:18px;box-shadow:0 8px 30px #193b5509}h2{margin:0 0 17px;color:var(--navy);font-size:21px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#30485c}input,select,textarea{width:100%;padding:12px;border:1px solid #cfdae4;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}
+.primary{background:var(--teal);color:white}.secondary{background:#eaf1f7;color:var(--navy)}.danger{background:#fff0f0;color:#a32e2e}.small{padding:8px 11px;font-size:12px}
+.notice{font-size:12px;color:#65798b;background:#f5f8fb;border-radius:10px;padding:12px;line-height:1.5;margin-top:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f5f8fb;border-radius:12px;padding:15px}.stat b{font-size:23px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.empty{padding:20px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}.toast{margin-top:11px;color:#08745f;font-weight:700}.calc{background:#eef7ff;border-radius:12px;padding:15px}.calc strong{font-size:22px;color:var(--navy)}.preview{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:none;margin-top:9px}.track-result{margin-top:10px;padding:12px;border-radius:10px;background:#f3f8fc}.pill{display:inline-block;border-radius:30px;background:#eaf6f4;color:#08745f;padding:5px 10px;font-weight:700;font-size:12px}
+footer{text-align:center;color:#8090a0;font-size:12px;padding:26px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:20px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:18px}.stats{grid-template-columns:1fr 1fr}table{display:block;overflow:auto;white-space:nowrap}.brand{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brandline"><div class="logo" id="logoBox">◈</div><div><div class="brand">Loan Service</div><div class="tag" data-en="Simple application • Clear information" data-bn="সহজ আবেদন • পরিষ্কার তথ্য">সহজ আবেদন • পরিষ্কার তথ্য</div></div></div>
+ <div class="nav"><button id="homeTab" class="active" onclick="show('home')" data-en="Apply" data-bn="আবেদন">আবেদন</button><button id="trackTab" onclick="show('track')" data-en="Track status" data-bn="আবেদনের অবস্থা">আবেদনের অবস্থা</button><button id="adminTab" onclick="show('admin')" data-en="Admin" data-bn="অ্যাডমিন">অ্যাডমিন</button><button class="lang" onclick="toggleLang()">বাংলা / EN</button></div>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div><h1 data-en="A clearer way to request a loan" data-bn="লোনের আবেদন করার সহজ উপায়">লোনের আবেদন করার সহজ উপায়</h1><p data-en="Submit an application for manual review. All fees, interest, eligibility and repayment terms must be explained before accepting an offer." data-bn="পর্যালোচনার জন্য আবেদন জমা দিন। কোনো প্রস্তাব গ্রহণের আগে সুদ, ফি, যোগ্যতা ও পরিশোধের শর্ত পরিষ্কারভাবে জানানো হবে।">পর্যালোচনার জন্য আবেদন জমা দিন। কোনো প্রস্তাব গ্রহণের আগে সুদ, ফি, যোগ্যতা ও পরিশোধের শর্ত পরিষ্কারভাবে জানানো হবে।</p></div>
+  <div class="highlight"><b data-en="Human review, clear terms" data-bn="মানবিক পর্যালোচনা, পরিষ্কার শর্ত">মানবিক পর্যালোচনা, পরিষ্কার শর্ত</b><p data-en="Submitting a form does not guarantee loan approval." data-bn="ফর্ম জমা দিলেই ঋণ অনুমোদন নিশ্চিত হয় না।">ফর্ম জমা দিলেই ঋণ অনুমোদন নিশ্চিত হয় না।</p></div>
+ </div>
+ <div class="panel"><h2 data-en="Loan application form" data-bn="লোন আবেদন ফর্ম">লোন আবেদন ফর্ম</h2>
+  <form id="loanForm" class="grid">
+   <div><label data-en="Full name" data-bn="সম্পূর্ণ নাম">সম্পূর্ণ নাম</label><input id="name" required maxlength="80" placeholder="আপনার নাম"></div>
+   <div><label data-en="Mobile number" data-bn="মোবাইল নম্বর">মোবাইল নম্বর</label><input id="phone" required inputmode="numeric" pattern="01[0-9]{9}" maxlength="11" placeholder="01XXXXXXXXX"></div>
+   <div><label data-en="Requested amount (BDT)" data-bn="কত টাকা প্রয়োজন">কত টাকা প্রয়োজন</label><input id="amount" type="number" min="1000" max="1000000" required value="20000"></div>
+   <div><label data-en="Repayment term" data-bn="পরিশোধের মেয়াদ">পরিশোধের মেয়াদ</label><select id="months"><option value="3">৩ মাস / 3 months</option><option value="6" selected>৬ মাস / 6 months</option><option value="9">৯ মাস / 9 months</option><option value="12">১২ মাস / 12 months</option><option value="18">১৮ মাস / 18 months</option><option value="24">২৪ মাস / 24 months</option></select></div>
+   <div><label data-en="Purpose" data-bn="ঋণের উদ্দেশ্য">ঋণের উদ্দেশ্য</label><select id="purpose"><option value="Personal">ব্যক্তিগত / Personal</option><option value="Business">ব্যবসা / Business</option><option value="Emergency">জরুরি প্রয়োজন / Emergency</option><option value="Education">শিক্ষা / Education</option></select></div>
+   <div><label data-en="Applicant photo (optional)" data-bn="আবেদনকারীর ছবি (ঐচ্ছিক)">আবেদনকারীর ছবি (ঐচ্ছিক)</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" class="preview" alt="Applicant photo preview"></div>
+   <div class="full"><label data-en="Address" data-bn="ঠিকানা">ঠিকানা</label><textarea id="address" required maxlength="250" placeholder="আপনার ঠিকানা"></textarea></div>
+   <div class="full calc"><div data-en="Estimated monthly instalment (illustrative only)" data-bn="আনুমানিক মাসিক কিস্তি (শুধু উদাহরণ)">আনুমানিক মাসিক কিস্তি (শুধু উদাহরণ)</div><strong id="emi">৳ 3,333</strong><div id="emiNote" class="notice" data-en="Example uses 0% interest and excludes fees. Actual rates and terms must be disclosed and agreed separately." data-bn="উদাহরণে ০% সুদ ধরা হয়েছে এবং কোনো ফি নেই। প্রকৃত সুদ ও শর্ত আলাদাভাবে জানিয়ে সম্মতি নিতে হবে।">উদাহরণে ০% সুদ ধরা হয়েছে এবং কোনো ফি নেই। প্রকৃত সুদ ও শর্ত আলাদাভাবে জানিয়ে সম্মতি নিতে হবে।</div></div>
+   <div class="full"><label style="font-weight:400"><input id="consent" type="checkbox" required style="width:auto;margin-right:8px"><span data-en="I agree to be contacted about this application. I understand this is a request, not an approval." data-bn="এই আবেদনের বিষয়ে যোগাযোগে সম্মতি দিচ্ছি। বুঝেছি এটি শুধু আবেদন, অনুমোদন নয়।">এই আবেদনের বিষয়ে যোগাযোগে সম্মতি দিচ্ছি। বুঝেছি এটি শুধু আবেদন, অনুমোদন নয়।</span></label></div>
+   <div class="full"><button class="primary" type="submit" data-en="Submit application" data-bn="আবেদন জমা দিন">আবেদন জমা দিন</button><div id="message" class="toast" role="status"></div></div>
+  </form>
+  <div class="panel" style="margin-top:16px">
+   <h2>চার্জ ও কিস্তির হিসাব / Fee & repayment estimate</h2>
+   <p>প্রস্তাবিত হিসাব: প্রতি ১,০০০ টাকায় ২০০ টাকা চার্জ (২০%)। এটি শুধু উদাহরণ; আবেদন জমা বা অনুমোদনের আগে কোনো অগ্রিম টাকা দিতে হবে না। চূড়ান্ত চার্জ, কারণ, পরিশোধের সময় ও ফেরতের শর্ত লিখিতভাবে জানাতে হবে এবং গ্রাহকের সম্মতি নিতে হবে।</p>
+   <div class="grid">
+    <div><label>লোনের পরিমাণ (৳)</label><input id="feeAmount" type="number" min="1000" step="1000" value="10000"></div>
+    <div class="calc"><div>উদাহরণ চার্জ (২০%)</div><strong id="feeValue">৳ 2,000</strong><div>উদাহরণ মোট: <b id="feeTotal">৳ 12,000</b></div></div>
+   </div>
+   <div class="notice">এটি কোনো পেমেন্ট দাবি বা অনুমোদনের নিশ্চয়তা নয়। প্রকৃত ফি ও ঋণের শর্ত প্রযোজ্য আইন ও প্রয়োজনীয় অনুমোদনের সঙ্গে সামঞ্জস্যপূর্ণ হতে হবে।</div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+   <h2>পেমেন্ট তথ্য / Payment information</h2>
+   <p>নিচের নম্বরটি পেমেন্ট যোগাযোগের তথ্য হিসেবে দেখানো হলো। কোনো ঋণ পাওয়ার নিশ্চয়তা হিসেবে আগে টাকা পাঠাবেন না। লিখিত চুক্তি, চার্জের কারণ ও ফেরতের শর্ত যাচাই করে তবেই বৈধ পাওনা পরিশোধ করবেন।</p>
+   <div class="grid">
+    <div class="stat"><b style="font-size:16px">বিকাশ (Personal)</b><strong>01339834242</strong><button class="secondary small" onclick="copyPayment()">নম্বর কপি</button></div>
+    <div class="stat"><b style="font-size:16px">নগদ (Personal)</b><strong>01339834242</strong><button class="secondary small" onclick="copyPayment()">নম্বর কপি</button></div>
+    <div class="stat"><b style="font-size:16px">রকেট (Personal)</b><strong>01339834242</strong><button class="secondary small" onclick="copyPayment()">নম্বর কপি</button></div>
+   </div>
+   <div id="copyMsg" class="toast" aria-live="polite"></div>
+  </div>
+  <div class="notice"><b data-en="Important privacy note:" data-bn="গোপনীয়তা সংক্রান্ত জরুরি নোট:">গোপনীয়তা সংক্রান্ত জরুরি নোট:</b> <span data-en="This demo does not securely store or transmit data. Do not enter real customer details or NID. NID collection is intentionally not enabled until secure server storage, access controls and a privacy policy are configured." data-bn="এই ডেমো তথ্য নিরাপদে সংরক্ষণ বা পাঠায় না। বাস্তব গ্রাহকের তথ্য বা NID দেবেন না। নিরাপদ সার্ভার, প্রবেশাধিকার নিয়ন্ত্রণ ও গোপনীয়তা নীতি তৈরি না হওয়া পর্যন্ত NID নেওয়ার ব্যবস্থা বন্ধ রাখা হয়েছে।">এই ডেমো তথ্য নিরাপদে সংরক্ষণ বা পাঠায় না। বাস্তব গ্রাহকের তথ্য বা NID দেবেন না। নিরাপদ সার্ভার, প্রবেশাধিকার নিয়ন্ত্রণ ও গোপনীয়তা নীতি তৈরি না হওয়া পর্যন্ত NID নেওয়ার ব্যবস্থা বন্ধ রাখা হয়েছে।</span></div>
+ </div>
+ <div class="panel"><h2 data-en="Brand logo" data-bn="ব্র্যান্ডের লোগো">ব্র্যান্ডের লোগো</h2><label data-en="Upload your logo image" data-bn="আপনার লোগো ছবি দিন">আপনার লোগো ছবি দিন</label><input id="logoUpload" type="file" accept="image/*"><div class="notice" data-en="Logo preview only; it resets when you reload this demo." data-bn="লোগো শুধু প্রিভিউ হবে; পেজ রিফ্রেশ করলে আগের অবস্থায় ফিরে যাবে।">লোগো শুধু প্রিভিউ হবে; পেজ রিফ্রেশ করলে আগের অবস্থায় ফিরে যাবে।</div></div>
+</section>
+<section id="track" class="hidden">
+ <div class="panel"><h2 data-en="Check application status" data-bn="আবেদনের অবস্থা দেখুন">আবেদনের অবস্থা দেখুন</h2><label data-en="Application ID" data-bn="আবেদন আইডি">আবেদন আইডি</label><input id="trackId" placeholder="LS-000001"><button class="primary" style="margin-top:12px" onclick="trackApplication()" data-en="Check status" data-bn="অবস্থা দেখুন">অবস্থা দেখুন</button><div id="trackResult" class="track-result hidden"></div></div>
+</section>
+<section id="admin" class="hidden">
+ <div class="panel" id="adminLogin"><h2 data-en="Admin login (demo)" data-bn="অ্যাডমিন লগইন (ডেমো)">অ্যাডমিন লগইন (ডেমো)</h2><p data-en="Demo access code: 1234. This is not secure authentication." data-bn="ডেমো কোড: 1234। এটি নিরাপদ লগইন ব্যবস্থা নয়।">ডেমো কোড: 1234। এটি নিরাপদ লগইন ব্যবস্থা নয়।</p><label data-en="Demo access code" data-bn="ডেমো কোড">ডেমো কোড</label><input id="adminCode" type="password" inputmode="numeric" placeholder="1234"><button class="primary" style="margin-top:12px" onclick="loginAdmin()" data-en="Login" data-bn="লগইন">লগইন</button><div id="loginMessage" class="toast"></div></div>
+ <div class="panel hidden" id="adminDash"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 data-en="Admin dashboard" data-bn="অ্যাডমিন ড্যাশবোর্ড">অ্যাডমিন ড্যাশবোর্ড</h2><button class="secondary small" onclick="logoutAdmin()" data-en="Log out" data-bn="লগআউট">লগআউট</button></div>
+  <div class="stats"><div class="stat"><b id="total">0</b><span>মোট আবেদন</span></div><div class="stat"><b id="pending">0</b><span>পর্যালোচনা বাকি</span></div><div class="stat"><b id="reviewed">0</b><span>পর্যালোচিত</span></div></div>
+  <div style="overflow-x:auto;margin-top:18px"><table><thead><tr><th>আইডি</th><th>নাম / ফোন</th><th>টাকা / মেয়াদ</th><th>উদ্দেশ্য</th><th>অবস্থা</th><th>পর্যালোচনা</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">এখনো কোনো ডেমো আবেদন নেই।</td></tr></tbody></table></div>
+  <div class="notice" data-en="Demo dashboard only. The access code is visible in the page source and is not secure. Do not use for real customer records or lending decisions." data-bn="শুধু ডেমো ড্যাশবোর্ড। কোডটি পেজের সোর্সে দেখা যায়, তাই এটি নিরাপদ নয়। বাস্তব গ্রাহকের তথ্য বা ঋণ সিদ্ধান্তে ব্যবহার করবেন না।">শুধু ডেমো ড্যাশবোর্ড। কোডটি পেজের সোর্সে দেখা যায়, তাই এটি নিরাপদ নয়। বাস্তব গ্রাহকের তথ্য বা ঋণ সিদ্ধান্তে ব্যবহার করবেন না।</div>
+ </div>
+</section>
+</main>
+<footer>Loan Service • Prototype interface</footer>
+<script>
+let lang='bn',apps=[],adminOn=false;
+const $=id=>document.getElementById(id);
+function toggleLang(){lang=lang==='en'?'bn':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+lang);if(v!==null)el.textContent=v})}
+function show(which){['home','track','admin'].forEach(id=>$(id).classList.toggle('hidden',id!==which));['homeTab','trackTab','adminTab'].forEach(id=>$(id).classList.toggle('active',id===which+'Tab'));if(which==='admin'){ $('adminLogin').classList.toggle('hidden',adminOn);$('adminDash').classList.toggle('hidden',!adminOn);if(adminOn)render()}}
+function updateEmi(){let amount=Number($('amount').value)||0,months=Number($('months').value)||1;$('emi').textContent='৳ '+Math.ceil(amount/months).toLocaleString('en-IN')}
+$('amount').addEventListener('input',updateEmi);$('months').addEventListener('change',updateEmi);updateEmi();
+function updateFee(){const n=Math.max(0,Number($('feeAmount')?.value)||0);const fee=Math.round(n*0.20);$('feeValue').textContent='৳ '+fee.toLocaleString('en-IN');$('feeTotal').textContent='৳ '+(n+fee).toLocaleString('en-IN')}
+if($('feeAmount')){$('feeAmount').addEventListener('input',updateFee);updateFee()}
+$('photo').addEventListener('change',e=>previewFile(e.target.files[0],$('photoPreview')));
+$('logoUpload').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);$('logoBox').innerHTML='';let img=document.createElement('img');img.src=u;$('logoBox').appendChild(img)});
+function previewFile(file,img){if(!file)return;img.src=URL.createObjectURL(file);img.style.display='block'}
+$('loanForm').addEventListener('submit',e=>{e.preventDefault();let id='LS-'+String(Date.now()).slice(-6);let a={id,name:$('name').value.trim(),phone:$('phone').value.trim(),amount:Number($('amount').value),months:Number($('months').value),purpose:$('purpose').value,address:$('address').value.trim(),status:'Pending'};apps.unshift(a);e.target.reset();$('photoPreview').style.display='none';updateEmi();$('message').textContent=(lang==='bn'?'আবেদন জমা হয়েছে। আপনার আবেদন আইডি: ':'Application submitted. Your application ID: ')+id;$('message').dataset.id=id;});
+function trackApplication(){let id=$('trackId').value.trim().toUpperCase(),a=apps.find(x=>x.id===id),box=$('trackResult');box.classList.remove('hidden');box.textContent=a?('আবেদন আইডি: '+a.id+' | অবস্থা: '+a.status):'এই ডেমোতে আবেদনটি পাওয়া যায়নি। সঠিক আইডি দিন।'}
+function loginAdmin(){if($('adminCode').value==='1234'){adminOn=true;$('adminLogin').classList.add('hidden');$('adminDash').classList.remove('hidden');render()}else $('loginMessage').textContent='ভুল কোড। আবার চেষ্টা করুন।'}
+function logoutAdmin(){adminOn=false;$('adminCode').value='';show('admin')}
+function render(){$('total').textContent=apps.length;$('pending').textContent=apps.filter(a=>a.status==='Pending'||a.status==='Under review').length;$('reviewed').textContent=apps.filter(a=>a.status==='Approved'||a.status==='Rejected').length;let rows=$('rows');rows.innerHTML='';if(!apps.length){rows.innerHTML='<tr><td colspan="6" class="empty">এখনো কোনো ডেমো আবেদন নেই।</td></tr>';return}apps.forEach((a,i)=>{let tr=document.createElement('tr');[a.id,a.name+' / '+a.phone,'৳ '+a.amount+' / '+a.months+' মাস',a.purpose,a.status].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td'),sel=document.createElement('select');['Pending','Under review','Approved','Rejected'].forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;o.selected=v===a.status;sel.appendChild(o)});sel.addEventListener('change',()=>{apps[i].status=sel.value;render()});td.appendChild(sel);tr.appendChild(td);rows.appendChild(tr)})}
+function copyPayment(){if(navigator.clipboard){navigator.clipboard.writeText('01339834242').then(()=>$('copyMsg').textContent='নম্বর কপি হয়েছে।').catch(()=>$('copyMsg').textContent='নম্বর: 01339834242')}else $('copyMsg').textContent='নম্বর: 01339834242'}\n</script>
+</body></html>
